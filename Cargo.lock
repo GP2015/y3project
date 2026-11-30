@@ -39,6 +39,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "speech"
+version = "0.1.0"
+dependencies = [
+ "common",
+]
+
+[[package]]
 name = "switches"
 version = "0.1.0"
 dependencies = [

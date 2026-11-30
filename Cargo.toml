@@ -5,6 +5,7 @@ members = [
     "firmware/led_inc",
     "firmware/switches",
     "firmware/pitch",
+    "firmware/speech",
 ]
 
 [workspace.package]
