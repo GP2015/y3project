@@ -5,6 +5,8 @@ module top (
     input wire CPU_RESETN,
     output wire [15:0] LED,
     input wire [15:0] SW,
+    output wire [7:0] SEG,
+    output wire [7:0] DIG,
     output reg M_CLK,
     input wire M_DATA,
     output wire M_LRSEL
@@ -38,8 +40,10 @@ module top (
         .mem_ready(wbm_ack),
         .mem_rdata(wbm_dat_i),
 
-        .led(LED),
-        .switches(SW),
+        .LED(LED),
+        .SW(SW),
+        .SEG(SEG),
+        .DIG(DIG),
         .M_CLK(M_CLK),
         .M_DATA(M_DATA),
         .M_LRSEL(M_LRSEL)
