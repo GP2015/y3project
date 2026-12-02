@@ -28,6 +28,24 @@ FIRMWARE_HEX_FILES := $(addprefix ${BUILD_DIR}/,$(addsuffix .hex,${FIRMWARE_CRAT
 
 .SECONDARY: ${FIRMWARE_BIN_FILES}
 
+
+# -- Explicit recipes --
+
+.PHONY: build
+build: ${FIRMWARE_HEX_FILES} ${BUILD_DIR}/top.bit
+
+.PHONY: flash
+flash: build
+	openFPGALoader --board ${BOARD} --bitstream ${BUILD_DIR}/top.bit
+
+.PHONY: flashf
+flashf: build
+	openFPGALoader --board ${BOARD} -f --bitstream ${BUILD_DIR}/top.bit
+
+.PHONY: clean
+clean:
+	rm -rf build/ target/
+
 # -- Create Folders --
 
 ${BUILD_DIR}:
@@ -70,21 +88,3 @@ ${BUILD_DIR}/top.fasm: ${BUILD_DIR}/top.json ${CHIPDB_DIR}/${DBPART}.bin ${CONST
 
 ${BUILD_DIR}/top.bit: ${BUILD_DIR}/top.fasm
 	fpga-as --prjxray_db_path=${PRJXRAY_DB_DIR}/${FAMILY} --part ${PART} $< > $@
-
-
-# -- Explicit recipes --
-
-.PHONY: build
-build: ${FIRMWARE_HEX_FILES} ${BUILD_DIR}/top.bit
-
-.PHONY: flash
-flash: build
-	openFPGALoader --board ${BOARD} --bitstream ${BUILD_DIR}/top.bit
-
-.PHONY: flashf
-flashf: build
-	openFPGALoader --board ${BOARD} -f --bitstream ${BUILD_DIR}/top.bit
-
-.PHONY: clean
-clean:
-	rm -rf build/ target/

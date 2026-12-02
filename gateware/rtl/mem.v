@@ -1,4 +1,4 @@
-`define FIRMWARE_FILE "../../build/pitch.hex"
+`define FIRMWARE_FILE "../../build/speech.hex"
 
 module mem (
     input wire clk,
