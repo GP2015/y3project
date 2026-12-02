@@ -22,7 +22,7 @@ LINKER_FILE := ${ROOT_DIR}firmware/link.x
 VERILOG_SRCS := $(wildcard ${ROOT_DIR}/gateware/rtl/*.v)
 
 FIRMWARE_SRCS := $(shell find ${ROOT_DIR}/firmware -type f)
-FIRMWARE_CRATES := led_inc switches pitch speech
+FIRMWARE_CRATES := led_inc switches seven_seg pitch speech
 FIRMWARE_BIN_FILES := $(addprefix ${BUILD_DIR}/,$(addsuffix .bin,${FIRMWARE_CRATES}))
 FIRMWARE_HEX_FILES := $(addprefix ${BUILD_DIR}/,$(addsuffix .hex,${FIRMWARE_CRATES}))
 

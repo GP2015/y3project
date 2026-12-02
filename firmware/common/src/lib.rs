@@ -5,8 +5,9 @@ use num_traits::PrimInt;
 
 pub const LED: MmioReg<u16> = MmioReg::new(0x1000_0000 as _);
 pub const SWITCHES: MmioReg<u16> = MmioReg::new(0x1000_0004 as _);
-pub const MIC_LVL: MmioReg<u16> = MmioReg::new(0x1000_0008 as _);
-pub const MIC_RDY: MmioReg<u8> = MmioReg::new(0x1000_000C as _);
+pub const SEVEN_SEG: MmioReg<u16> = MmioReg::new(0x1000_0008 as _);
+pub const MIC_LVL: MmioReg<u16> = MmioReg::new(0x1000_0010 as _);
+pub const MIC_RDY: MmioReg<u8> = MmioReg::new(0x1000_0014 as _);
 
 pub struct MmioReg<T> {
     ptr: *mut T,
