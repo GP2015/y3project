@@ -4,10 +4,6 @@
 use common::{SEVEN_SEG, SWITCHES};
 use core::{hint, panic::PanicInfo};
 
-// const Y: u8 = 0b0111_0110;
-// const E: u8 = 0b0100_1110;
-// const S: u8 = 0b1011_0110;
-
 const Y: u8 = 0b0110_1110;
 const E: u8 = 0b0111_1001;
 const S: u8 = 0b0110_1101;

@@ -31,25 +31,3 @@ module seven_seg (
     assign DIG = ~(1 << clk_counter[17:15]);
     assign SEG = ~(segs[clk_counter[17:15]]);
 endmodule
-
-// module seven_seg (
-//     input wire clk,
-//     input wire resetn,
-//     input wire enable,
-//     input wire [15:0] wdata,
-//     input wire [1:0] wstrb,
-//     output wire [31:0] rdata,
-//     output reg [7:0] SEG,
-//     output reg [7:0] DIG
-// );
-//     always @(posedge clk) begin
-//         if (!resetn) begin
-//             SEG <= 8'b11111111;
-//         end else if (enable) begin
-//             if (wstrb[0]) SEG[7:0] <= wdata[7:0];
-//             if (wstrb[1]) DIG[7:0] <= wdata[15:8];
-//         end
-//     end
-
-//     assign rdata = enable ? {16'b0, DIG, SEG} : 32'b0;
-// endmodule
