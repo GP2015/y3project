@@ -1,15 +1,8 @@
 #![no_std]
 #![no_main]
 
-use common::{SEVEN_SEG, SWITCHES};
+use common::{SWITCHES, seg};
 use core::{hint, panic::PanicInfo};
-
-const Y: u8 = 0b0110_1110;
-const E: u8 = 0b0111_1001;
-const S: u8 = 0b0110_1101;
-
-const N: u8 = 0b0011_0111;
-const O: u8 = 0b0011_1111;
 
 #[panic_handler]
 fn panic(_: &PanicInfo) -> ! {
@@ -22,13 +15,13 @@ fn panic(_: &PanicInfo) -> ! {
 pub extern "C" fn _start() -> ! {
     loop {
         if SWITCHES.read_bit(0) {
-            SEVEN_SEG.write((1 << 10) | u16::from(Y));
-            SEVEN_SEG.write((1 << 9) | u16::from(E));
-            SEVEN_SEG.write((1 << 8) | u16::from(S));
+            seg::write_digit(2, seg::Y);
+            seg::write_digit(1, seg::E);
+            seg::write_digit(0, seg::S);
         } else {
-            SEVEN_SEG.write(1 << 10);
-            SEVEN_SEG.write((1 << 9) | u16::from(N));
-            SEVEN_SEG.write((1 << 8) | u16::from(O));
+            seg::write_digit(2, 0);
+            seg::write_digit(1, seg::N);
+            seg::write_digit(0, seg::O);
         }
     }
 }

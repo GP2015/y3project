@@ -1,5 +1,9 @@
 #![no_std]
 
+pub mod mic;
+pub mod seg;
+pub mod wait;
+
 use core::{arch, ptr};
 use num_traits::PrimInt;
 
