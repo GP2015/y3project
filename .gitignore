@@ -1,8 +1,6 @@
-.direnv/
-.venv/
-.envrc
-build/
-chipdb/
-target/
-unused/
-nnom/
+/.direnv/
+/.envrc
+/build/
+/chipdb/
+/target/
+/unused/
