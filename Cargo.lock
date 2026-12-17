@@ -3,10 +3,25 @@
 version = 4
 
 [[package]]
-name = "autocfg"
-version = "1.5.1"
+name = "arrayvec"
+version = "0.7.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+
+[[package]]
+name = "autocfg"
+version = "1.5.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+
+[[package]]
+name = "blackjack"
+version = "0.1.0"
+dependencies = [
+ "arrayvec",
+ "common",
+ "fastrand",
+]
 
 [[package]]
 name = "common"
@@ -14,6 +29,12 @@ version = "0.1.0"
 dependencies = [
  "num-traits",
 ]
+
+[[package]]
+name = "fastrand"
+version = "2.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "led_inc"
@@ -40,13 +61,6 @@ dependencies = [
 
 [[package]]
 name = "seven_seg"
-version = "0.1.0"
-dependencies = [
- "common",
-]
-
-[[package]]
-name = "speech"
 version = "0.1.0"
 dependencies = [
  "common",
