@@ -1,4 +1,4 @@
-`define FIRMWARE_FILE "../../build/blackjack.hex"
+`define FIRMWARE_FILE "../../build/demo.hex"
 
 module rom (
     input wire enable,

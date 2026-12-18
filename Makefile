@@ -22,7 +22,7 @@ LINKER_FILE := ${ROOT_DIR}firmware/link.x
 VERILOG_SRCS := $(wildcard ${ROOT_DIR}/gateware/rtl/*.v)
 
 FIRMWARE_SRCS := $(shell find ${ROOT_DIR}/firmware -type f)
-FIRMWARE_CRATES := led_inc switches seven_seg pitch blackjack
+FIRMWARE_CRATES := led_inc switches seven_seg pitch blackjack demo
 FIRMWARE_BIN_FILES := $(addprefix ${BUILD_DIR}/,$(addsuffix .bin,${FIRMWARE_CRATES}))
 FIRMWARE_HEX_FILES := $(addprefix ${BUILD_DIR}/,$(addsuffix .hex,${FIRMWARE_CRATES}))
 
@@ -46,6 +46,10 @@ flashf: build
 clean:
 	rm -rf build/ target/
 
+.PHONY: update
+update:
+	cargo upgrade -i && cargo update
+
 # -- Create Folders --
 
 ${BUILD_DIR}:
@@ -53,18 +57,6 @@ ${BUILD_DIR}:
 
 ${CHIPDB_DIR}:
 	mkdir -p ${CHIPDB_DIR}
-
-
-# -- Generate ChipDB --
-
-${CHIPDB_DIR}/${DBPART}.bba: | ${CHIPDB_DIR}
-	DIE=$$(echo ${PART} | sed -E 's/^(xc7z007s|xc7z012s|xc7z014s|xc7[azks][0-9]+t?|xc7vx[0-9]+t?).*/\1/'); \
-		if [ "$$DIE" = xc7a35t ]; then DIE=xc7a50t; fi; \
-		if [ "$$DIE" = xc7z007s ]; then DIE=xc7z010; fi; \
-		python3 ${NEXTPNR_XILINX_DIR}/share/nextpnr/himbaechel/uarch/xilinx/gen/xilinx_gen.py --xray ${PRJXRAY_DB_DIR}/${FAMILY} --device $$DIE --bba ${CHIPDB_DIR}/${DBPART}.bba
-
-${CHIPDB_DIR}/${DBPART}.bin: ${CHIPDB_DIR}/${DBPART}.bba
-	${NEXTPNR_XILINX_DIR}/bin/bbasm -l $< $@
 
 
 # -- Generate firmware --
@@ -78,7 +70,20 @@ ${BUILD_DIR}/%.hex: ${BUILD_DIR}/%.bin
 	python3 ${BIN2HEX_FILE} $< $@
 
 
-# -- Generate Verilog code --
+# -- Generate ChipDB --
+
+${CHIPDB_DIR}/${DBPART}.bba: | ${CHIPDB_DIR}
+	DIE=$$(echo ${PART} | sed -E 's/^(xc7z007s|xc7z012s|xc7z014s|xc7[azks][0-9]+t?|xc7vx[0-9]+t?).*/\1/'); \
+		if [ "$$DIE" = xc7a35t ]; then DIE=xc7a50t; fi; \
+		if [ "$$DIE" = xc7z007s ]; then DIE=xc7z010; fi; \
+		python3 ${NEXTPNR_XILINX_DIR}/share/nextpnr/himbaechel/uarch/xilinx/gen/xilinx_gen.py \
+			--xray ${PRJXRAY_DB_DIR}/${FAMILY} --device $$DIE --bba ${CHIPDB_DIR}/${DBPART}.bba
+
+${CHIPDB_DIR}/${DBPART}.bin: ${CHIPDB_DIR}/${DBPART}.bba
+	${NEXTPNR_XILINX_DIR}/bin/bbasm -l $< $@
+
+
+# -- Synthesise Verilog code --
 
 ${BUILD_DIR}/top.json: ${FIRMWARE_HEX_FILES} ${VERILOG_SRCS} | ${BUILD_DIR}
 	yosys -p "synth_xilinx -flatten -abc9 ${SYNTH_OPTS} -arch xc7 -top top; write_json $@" ${VERILOG_SRCS}
